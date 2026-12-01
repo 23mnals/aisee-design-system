@@ -1781,6 +1781,7 @@ Shared implementation rules:
       const homeView = document.getElementById("homeView");
       const previewView = document.getElementById("previewView");
       const previewFrame = document.getElementById("previewFrame");
+      const previewRevision = document.querySelector('meta[name="aisee-preview-revision"]')?.content || "local";
       const contentStepperTemplate = document.getElementById("contentStepperTemplate");
       const previewMeta = document.querySelector(".preview-meta");
       const previewTitleLabel = document.getElementById("previewTitleLabel");
@@ -2090,8 +2091,10 @@ return `<details class="nav-group" data-nav-state-key="${escapeHtml(groupStateKe
         copyTsxHeaderLabel.textContent = "复制 TSX";
         copyTsxHeader.disabled = false;
         const previewPath = isBrandOutput ? item.html : item.path;
-        previewFrame.src = `${previewPath}${previewPath.includes("?") ? "&" : "?"}preview=20260820-portal`;
-        openStandalone.href = previewPath;
+        const previewUrl = new URL(previewPath, document.baseURI);
+        previewUrl.searchParams.set("preview", previewRevision);
+        previewFrame.src = previewUrl.href;
+        openStandalone.href = previewUrl.href;
         previewFrame.title = `${item.name} preview`;
         if (updateHash) history.pushState(null, "", `#page=${encodeURIComponent(item.path)}`);
         updateActiveNav();

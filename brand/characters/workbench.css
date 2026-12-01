@@ -5,6 +5,7 @@
 .character-tabs button{background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);padding:10px 0 12px;min-height:44px;font-size:15px;font-weight:600;margin-bottom:-1px}
 .character-tabs button[aria-selected="true"]{border-bottom-color:var(--ink);color:var(--ink)}
 .character-tabs button:hover{color:var(--ink)}
+.character-tabs button:disabled{opacity:.6;cursor:wait}
 @media(max-width:390px){.character-tabs{gap:12px}}
 [role="tabpanel"][hidden]{display:none}
 .workbench-intro{margin:0 0 24px}

@@ -350,5 +350,6 @@ tabs.forEach((tab, index) => {
     activateTab(tabs[next]);
   });
 });
+document.getElementById('workbench-tab').disabled = false;
 
 })();

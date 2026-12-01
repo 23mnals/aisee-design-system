@@ -1,4 +1,4 @@
-import { copyFile, cp, mkdir, readdir, rename, rm, stat, writeFile } from 'node:fs/promises';
+import { copyFile, cp, mkdir, readFile, readdir, rename, rm, stat, writeFile } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -82,8 +82,20 @@ if (artifactCleanup.danglingSymlinks.length) {
   artifactCleanup.danglingSymlinks.forEach(name => console.log(`- ${name}`));
 }
 
-// GitHub Pages opens the system portal at the repository root.
-await copyFile(portalFile, join(outputRoot, 'index.html'));
+// Keep the portal iframe and its Characters scripts/styles on the same deploy,
+// even when the browser still has files from the previous build cached.
+const revision = encodeURIComponent(process.env.GITHUB_SHA?.slice(0, 12) || 'local');
+const portal = (await readFile(portalFile, 'utf8'))
+  .replace('</head>', `<meta name="aisee-preview-revision" content="${revision}">\n</head>`);
+for (const name of ['index.html', 'aisee-design-system-preview.html']) {
+  await writeFile(join(outputRoot, name), portal);
+}
+const charactersPage = join(outputRoot, 'brand/characters/index.html');
+const characters = (await readFile(charactersPage, 'utf8')).replace(
+  /\b(src|href)="([^"?#]+\.(?:js|css))"/g,
+  (_, attribute, path) => `${attribute}="${path}?preview=${revision}"`,
+);
+await writeFile(charactersPage, characters);
 await writeFile(join(outputRoot, '.nojekyll'), '');
 
 console.log('Static design-system portal built in site/');
