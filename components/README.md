@@ -14,6 +14,11 @@
 
 旧的 `Buttons & Badges`、`Nav, Inputs & Toggles`、`Cards & Data` 仍保留在 `preview/` 作为历史页面，但不再作为组件入口。`IntentTag` 与 `StatusBadge` 的源文件也保留，但因当前门户预览为空/未验证，不再显示在 Components 导航中。完整业务页面继续留在 UI Kits 或原有业务页面目录中。
 
+## 交互 Demo
+
+- [Ink Cursor](AIseeInkCursor/AIseeInkCursor.html) 的侧栏选中动画可切换 Overview、Components 与 Motion，支持系统的减少动态效果设置。
+- [Dialog](Dialog/Dialog.html) 新增切换账号模式、离开警告、取消订阅、开启自动化、恢复订阅与管理套餐六个 Figma 场景。场景交互使用模拟数据，提供 Preview / Code。
+
 ## 当前业务组件
 
 - [`PlanCardCurrent/`](PlanCardCurrent/)：Figma v5.4 Upgrade Plan 当前套餐卡；React 实现位于 [`../src/components/PlanCard.tsx`](../src/components/PlanCard.tsx)

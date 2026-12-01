@@ -82,7 +82,7 @@ if (artifactCleanup.danglingSymlinks.length) {
   artifactCleanup.danglingSymlinks.forEach(name => console.log(`- ${name}`));
 }
 
-// Keep the portal iframe and its Characters scripts/styles on the same deploy,
+// Keep the portal iframe and these previews' scripts/styles on the same deploy,
 // even when the browser still has files from the previous build cached.
 const revision = encodeURIComponent(process.env.GITHUB_SHA?.slice(0, 12) || 'local');
 const portal = (await readFile(portalFile, 'utf8'))
@@ -90,12 +90,14 @@ const portal = (await readFile(portalFile, 'utf8'))
 for (const name of ['index.html', 'aisee-design-system-preview.html']) {
   await writeFile(join(outputRoot, name), portal);
 }
-const charactersPage = join(outputRoot, 'brand/characters/index.html');
-const characters = (await readFile(charactersPage, 'utf8')).replace(
-  /\b(src|href)="([^"?#]+\.(?:js|css))"/g,
-  (_, attribute, path) => `${attribute}="${path}?preview=${revision}"`,
-);
-await writeFile(charactersPage, characters);
+for (const name of ['brand/characters/index.html', 'components/Dialog/Dialog.html', 'components/AIseeInkCursor/AIseeInkCursor.html']) {
+  const file = join(outputRoot, name);
+  const html = (await readFile(file, 'utf8')).replace(
+    /\b(src|href)="([^"?#]+\.(?:js|css))"/g,
+    (_, attribute, path) => `${attribute}="${path}?preview=${revision}"`,
+  );
+  await writeFile(file, html);
+}
 await writeFile(join(outputRoot, '.nojekyll'), '');
 
 console.log('Static design-system portal built in site/');

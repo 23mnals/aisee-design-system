@@ -234,7 +234,10 @@ test('Dialog composes reusable structures instead of business-specific component
   assert.match(source, /export function DialogDetails/);
   assert.match(source, /export function DialogSummary/);
   assert.match(demo, /Standard · Form/);
-  assert.match(demo, /Centered · Decision/);
+  const scenarios = await readFile(new URL('../components/Dialog/DialogScenarios.demo.tsx', import.meta.url), 'utf8');
+  assert.match(demo, /<DialogScenariosDemo \/>/);
+  assert.deepEqual([...scenarios.matchAll(/name: '(Account|Automation|Subscription) \/ [^']+'/g)].map(match => match[1]), ['Account', 'Automation', 'Subscription', 'Automation', 'Subscription', 'Subscription']);
+  assert.match(scenarios, /title: 'Restore full access'/);
   assert.match(demo, /Split · Form/);
   assert.match(demo, /Destructive yes\/no decisions continue to use Confirmation Dialog/);
   assert.match(styles, /\.aisee-dialog--centered/);
