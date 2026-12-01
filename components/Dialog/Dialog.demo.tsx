@@ -13,19 +13,21 @@ import {
 import { EmptyStateIllustration } from '../../src/components/EmptyStateIllustration';
 import { Input } from '../../src/components/Input';
 import { Toast, ToastViewport } from '../../src/components/Toast';
+import { DialogScenariosDemo } from './DialogScenarios.demo';
+import { DialogExample } from './DialogExample.demo';
+import { dialogUsage } from './DialogUsage.demo';
 import '../../src/tokens/tokens.css';
 import '../../src/styles/base.css';
 import '../../src/styles/components.css';
 import './Dialog.demo.css';
+import './DialogScenarios.demo.css';
 
-type Scenario = 'create' | 'details' | 'stopped' | 'choice' | 'upgrade' | 'credits' | 'split';
+type Scenario = 'create' | 'details' | 'choice' | 'credits' | 'split';
 
 const scenarios: Array<{ id: Scenario; title: string; structure: string; example: string }> = [
   { id: 'create', title: 'Short form', structure: 'Standard · Form', example: 'Create, edit, input a URL' },
-  { id: 'details', title: 'Actionable details', structure: 'Standard · Details', example: 'Tracking management' },
-  { id: 'stopped', title: 'Read-only details', structure: 'Standard · Notice + details', example: 'Stopped or unavailable state' },
+  { id: 'details', title: 'Tracking details', structure: 'Standard · Details', example: 'Actionable or read-only state' },
   { id: 'choice', title: 'Choice workflow', structure: 'Standard · Selection', example: 'Choose a tracking method' },
-  { id: 'upgrade', title: 'Feature gate', structure: 'Centered · Decision', example: 'Limit reached, upgrade' },
   { id: 'credits', title: 'Insufficient balance', structure: 'Centered · Summary', example: 'Top up or use free mode' },
   { id: 'split', title: 'Multi-section editor', structure: 'Split · Form', example: 'Complex settings and editing' },
 ];
@@ -34,6 +36,7 @@ function App() {
   const [scenario, setScenario] = useState<Scenario | null>(null);
   const [url, setUrl] = useState('');
   const [hosted, setHosted] = useState(true);
+  const [readOnlyDetails, setReadOnlyDetails] = useState(false);
   const [toastOpen, setToastOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState('Action completed');
   const inputRef = useRef<HTMLInputElement>(null);
@@ -56,6 +59,7 @@ function App() {
 
   if (scenario === 'create') activeDialog = <Dialog
     {...common}
+    className="dialog-demo--form"
     title="Create analysis"
     description="Add the website you want aisee to analyze."
     onClick={event => { if (event.target === event.currentTarget) close(); }}
@@ -69,30 +73,20 @@ function App() {
     size="sm"
     headingSize="sm"
     title="Tracking details"
+    notice={readOnlyDetails ? <DialogNotice tone="danger">Tracking stopped. Existing data remains available in read-only mode.</DialogNotice> : undefined}
     footerLayout="stacked"
-    footer={<><Button variant="secondary" onClick={() => finish('Tracking mode changed')}>Switch to extension tracking · Free</Button><Button variant="danger" onClick={close}>Stop hosted tracking</Button></>}
+    footer={readOnlyDetails ? undefined : <><Button variant="secondary" onClick={() => finish('Tracking mode changed')}>Switch to extension tracking · Free</Button><Button variant="danger" onClick={close}>Stop hosted tracking</Button></>}
   >
     <DialogDetails>
-      <DialogDetailRow label="Method" value="Hosted" />
+      <DialogDetailRow label="Method" value={readOnlyDetails ? 'Hosted (stopped)' : 'Hosted'} />
       <DialogDetailRow label="Started" value="2025-05-20 14:30" />
-      <DialogDetailRow label="Frequency" value="Smart · auto-adjusts" />
-      <DialogDetailRow label="Spent today" value="5 Credits" />
-      <DialogDetailRow label="Total spent · 3 days" value="15 Credits" />
-    </DialogDetails>
-  </Dialog>;
-
-  if (scenario === 'stopped') activeDialog = <Dialog
-    {...common}
-    size="sm"
-    headingSize="sm"
-    title="Tracking details"
-    notice={<DialogNotice tone="danger">Tracking stopped. Existing data remains available in read-only mode.</DialogNotice>}
-  >
-    <DialogDetails>
-      <DialogDetailRow label="Method" value="Hosted (stopped)" />
-      <DialogDetailRow label="Started" value="2025-05-20 14:30" />
-      <DialogDetailRow label="Collected data" value="Kept · read-only" />
-      <DialogDetailRow label="Stop reason" value="Original post deleted" valueTone="danger" />
+      {readOnlyDetails ? <>
+        <DialogDetailRow label="Collected data" value="Kept · read-only" />
+        <DialogDetailRow label="Stop reason" value="Original post deleted" valueTone="danger" />
+      </> : <>
+        <DialogDetailRow label="Frequency" value="Smart · auto-adjusts" />
+        <DialogDetailRow label="Spent today" value="5 Credits" />
+      </>}
       <DialogDetailRow label="Total spent · 3 days" value="15 Credits" />
     </DialogDetails>
   </Dialog>;
@@ -119,22 +113,6 @@ function App() {
     </div>
   </Dialog>;
 
-  if (scenario === 'upgrade') activeDialog = <Dialog
-    {...common}
-    layout="centered"
-    title="You've reached your Starter limits"
-    description={<>Upgrade to track more <strong>keywords</strong>, unlock <strong>priority accounts &amp; Subreddits</strong>, and scan faster.</>}
-    illustration={<EmptyStateIllustration name="unlock" size={64} />}
-    closeable={false}
-    footerLayout="split"
-    footer={<><Button variant="secondary" onClick={close}>Maybe later</Button><Button className="dialog-demo-button--post" onClick={() => finish('Upgrade selected')}>Upgrade Plan</Button></>}
-  >
-    <DialogSummary>
-      <DialogDetailRow label="Current plan" value="Starter" valueTone="muted" />
-      <DialogDetailRow label="Generate replies" value="10 / 10" />
-    </DialogSummary>
-  </Dialog>;
-
   if (scenario === 'credits') activeDialog = <Dialog
     {...common}
     layout="centered"
@@ -154,6 +132,7 @@ function App() {
     {...common}
     layout="split"
     size="lg"
+    className="dialog-demo--form"
     title="Edit tracking rule"
     description="Use split layout only when one task has several local sections."
     sidebar={<nav className="dialog-demo-sidebar"><button className="is-current">Basics</button><button>Schedule</button><button>Notifications</button></nav>}
@@ -167,9 +146,11 @@ function App() {
 
   return <main>
     <h1>Dialog</h1>
-    <p className="intro">Classify dialogs by reusable structure, then map product functions onto those structures.</p>
+    <p className="intro">Reusable dialogs for focused decisions, forms and details. Choose a scenario, try it, then use its composition code.</p>
 
-    <h2 className="aisee-content-heading">Classification <span className="aisee-content-new" aria-label="New or updated content">NEW</span></h2>
+    <DialogScenariosDemo />
+
+    <h2 className="aisee-content-heading">Classification <span className="aisee-content-new" data-updated-at="2026-09-17" aria-label="New or updated content">NEW</span></h2>
     <section className="dialog-demo-taxonomy">
       <article><strong>1 · Shell</strong><span>Standard · Centered · Split</span></article>
       <article><strong>2 · Content</strong><span>Form · Choice · Details · Summary</span></article>
@@ -177,18 +158,31 @@ function App() {
     </section>
     <p className="dialog-demo-guidance">Use structure for the component API. Function names belong to examples and product copy. Destructive yes/no decisions continue to use Confirmation Dialog.</p>
 
-    <h2 className="aisee-content-heading">Interactive patterns <span className="aisee-content-new" aria-label="New or updated content">NEW</span></h2>
-    <section className="dialog-demo-grid">
-      {scenarios.map(item => <article className="dialog-demo-card" key={item.id}>
-        <div><strong>{item.title}</strong><span>{item.structure}</span><small>{item.example}</small></div>
-        <Button size="sm" variant="secondary" onClick={() => open(item.id)}>Open</Button>
-      </article>)}
-    </section>
+    <section className="dialog-demo-additional">
+    <h2 className="aisee-content-heading">Additional patterns <span className="aisee-content-new" data-updated-at="2026-11-03" aria-label="New or updated content">NEW</span></h2>
+    <div className="dialog-demo-examples">
+      {scenarios.map(item => <DialogExample key={item.id} title={item.title} structure={item.structure}
+        usage={dialogUsage[item.id].usage} code={dialogUsage[item.id].code}>
+        {item.id === 'details' && <Checkbox label="Read-only state" checked={readOnlyDetails} onChange={event => setReadOnlyDetails(event.target.checked)} />}
+        <Button size="sm" variant="secondary" aria-label={`Open ${item.title}`} onClick={() => open(item.id)}>Open dialog</Button>
+      </DialogExample>)}
+    </div>
 
-    <h2 className="aisee-content-heading">Selection rule <span className="aisee-content-new" aria-label="New or updated content">NEW</span></h2>
+    </section>
+    <h2 className="aisee-content-heading">Selection rule <span className="aisee-content-new" data-updated-at="2026-09-17" aria-label="New or updated content">NEW</span></h2>
     <section className="dialog-demo-spec">
       <p><strong>Standard</strong> for short forms, choices and details. <strong>Centered</strong> for a single decision with illustration and summary. <strong>Split</strong> only for a bounded multi-section task; use a page or drawer when navigation is persistent or the work is long.</p>
-      <p>Optional illustration, notice, sidebar, close control and footer compose independently. Footer supports inline, split and stacked actions.</p>
+      <p>The product scenarios above cover illustrated decisions and plan management. These additional patterns cover forms, stateful details, choices, balance recovery and split editing. Optional illustration, notice, sidebar, close control and footer compose independently. Footer supports inline, split and stacked actions.</p>
+    </section>
+
+    <section className="dialog-demo-usage" aria-labelledby="dialog-usage-title">
+      <h2 id="dialog-usage-title">How to use</h2>
+      <ol>
+        <li><strong>Preview</strong> — open a dialog and try its controls.</li>
+        <li><strong>Code</strong> — copy the React example for that scenario.</li>
+        <li><strong>Connect</strong> — control <code>open</code> in the parent, set it to <code>false</code> in <code>onClose</code>, and connect action callbacks to your existing flow.</li>
+      </ol>
+      <p>Examples use the existing Dialog API. Keep business data and success/error handling in the caller. Use the page header’s <strong>Copy for AI</strong> for guidance on integration.</p>
     </section>
 
     {activeDialog}

@@ -1,0 +1,69 @@
+/* Figma Dialog / Base — local preview only. Production Dialog styles are unchanged. */
+.dialog-scenarios { margin-bottom: 40px; }
+.dialog-scenarios__intro { margin: 8px 0 20px; color: #666; }
+.dialog-scenarios__controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.dialog-scenarios__controls .aisee-checkbox__label { font-size: 13px; }
+.dialog-scenarios__list { display: grid; gap: 12px; }
+.dialog-scenarios__note { margin: 16px 0 0; color: #707070; font-size: 12px; line-height: 20px; }
+.dialog-scenarios__note a { margin-left: 8px; color: #111; text-underline-offset: 3px; }
+.dialog-scene.aisee-dialog { width: min(512px,calc(100vw - 32px)); border: 0; border-radius: 16px; box-shadow: 0 8px 8px -4px #0000000a,0 20px 24px -4px #0000001a; }
+.dialog-scene .aisee-dialog__main { width: 100%; max-height: calc(100dvh - 32px); padding: 24px; overflow-y: auto; }
+.dialog-scene .aisee-dialog__header { display: block; }
+.dialog-scene .aisee-dialog__heading { gap: 24px; }
+.dialog-scene .aisee-dialog__title { margin: 0; padding-right: 30px; font-size: 20px; font-weight: 600; line-height: 30px; letter-spacing: 0; }
+.dialog-scene .aisee-dialog__description { margin: 0; color: #111; font-size: 16px; line-height: 24px; }
+.dialog-scene .aisee-dialog__close { position: absolute; top: 24px; right: 24px; width: 30px; height: 30px; }
+.dialog-scene .aisee-dialog__content { flex-shrink: 0; margin-top: 24px; overflow: visible; }
+.dialog-scene .aisee-dialog__footer { flex-direction: row; flex-wrap: wrap; gap: 12px; margin: 24px -24px -24px; padding: 24px; border-top: 1px solid #1111110f; }
+.dialog-scene .aisee-button { min-height: 40px; padding: 7px 24px; border-radius: 8px; font-size: 16px; font-weight: 500; line-height: 24px; }
+.dialog-scene .aisee-button--secondary { border-color: #1111110a; background: #1111110a; }
+.dialog-scene .aisee-button--danger { --aisee-button-background: #ff4f00; background: #ff4f00; }
+.dialog-scene .aisee-dialog__notice-slot { margin-top: 12px; }
+.dialog-scene .aisee-dialog-notice { align-items: center; gap: 4px; min-height: 44px; padding: 10px 12px; border: 0; border-radius: 8px; background: #1111110d; color: #4e4e4e; font-size: 14px; line-height: 20px; }
+.dialog-scene .aisee-dialog-notice--warning { min-height: 32px; padding: 7px 12px; background: #f0eacd; color: #9c7f05; font-size: 12px; line-height: 18px; }
+.dialog-scene .aisee-dialog-notice__icon,.dialog-scene .aisee-dialog-notice__icon img { width: 16px; height: 16px; }
+.dialog-scene__danger-text { color: #ff4f00; }
+.dialog-scene[data-actions="Split"] .aisee-dialog__footer > .aisee-button { flex: 1 1 0; padding-inline: 12px; }
+.dialog-scene[data-actions="Full"] .aisee-dialog__footer > .aisee-button { width: 100%; }
+.dialog-scene--enable .aisee-dialog__main,.dialog-scene--resubscribe .aisee-dialog__main { padding-top: 48px; }
+.dialog-scene--enable .aisee-dialog__heading,.dialog-scene--resubscribe .aisee-dialog__heading { gap: 8px; }
+.dialog-scene--enable .aisee-dialog__title,.dialog-scene--resubscribe .aisee-dialog__title { padding: 0; font-size: 22px; line-height: 32px; }
+.dialog-scene--enable .aisee-dialog__illustration { margin-bottom: 32px; }
+.dialog-scene__acknowledgement { border: 1px solid #1111110f; border-radius: 8px; padding: 8px 12px; background: #1111110a; text-align: left; }
+.dialog-scene__acknowledgement .aisee-checkbox { align-items: flex-start; gap: 8px; }
+.dialog-scene__acknowledgement .aisee-checkbox__control { width: 16px; height: 16px; margin-top: 2px; border-radius: 5px; }
+.dialog-scene__acknowledgement .aisee-checkbox__label { font-size: 12px; font-weight: 600; line-height: 18px; }
+.dialog-scene--resubscribe .aisee-dialog__illustration { margin-bottom: 8px; }
+.dialog-scene__offer { display: flex; flex-direction: column; align-items: center; }
+.dialog-scene__offer > img { margin-bottom: 24px; }
+.dialog-scene__plan-pill { border-radius: 100px; padding: 3px 12px; background: #f4ffd0; color: #809d1b; font-size: 12px; line-height: 18px; }
+.dialog-scene__price { margin-top: 8px; font-size: 36px; font-weight: 700; line-height: 40px; }
+.dialog-scene__price span { font-size: 14px; font-weight: 500; }
+.dialog-scene--resubscribe .aisee-dialog__title { font-weight: 700; line-height: 28px; }
+.dialog-scene--resubscribe .aisee-dialog__description { max-width: 429px; margin-inline: auto; font-size: 14px; line-height: 20px; }
+.dialog-scene--resubscribe .aisee-dialog__description small { display: block; color: #999; font-size: 12px; }
+.dialog-scene__benefits { display: grid; gap: 8px; text-align: left; }
+.dialog-scene__benefits > div { display: flex; align-items: center; gap: 12px; border: 1px solid #1111110a; border-radius: 16px; padding: 12px 16px; background: #fafafa; }
+.dialog-scene__benefits img { width: 24px; height: 24px; object-fit: contain; }
+.dialog-scene__benefits strong { display: block; font-size: 16px; font-weight: 600; line-height: 20px; }
+.dialog-scene__benefits strong span,.dialog-scene__benefits small { font-size: 12px; font-weight: 400; line-height: 18px; }
+.dialog-scene__benefits small { display: block; color: #666; }
+.dialog-scene[data-actions="WidePrimary"] .aisee-dialog__footer > .aisee-button:first-child { flex: 0 0 125px; padding-inline: 12px; }
+.dialog-scene[data-actions="WidePrimary"] .aisee-dialog__footer > .aisee-button:last-child { flex: 1 1 0; padding-inline: 12px; }
+.dialog-scene--manage.aisee-dialog { width: min(552px,calc(100vw - 32px)); }
+.dialog-scene--manage .aisee-dialog__main { padding-bottom: 32px; }
+.dialog-scene__plan { display: flex; flex-direction: column; align-items: stretch; padding: 24px; border-radius: 16px; background: #ecefec80; }
+.dialog-scene__plan-caption { display: flex; align-items: center; justify-content: space-between; font-size: 16px; line-height: 24px; }
+.dialog-scene__selected { display: grid; place-content: center; width: 18px; height: 18px; border-radius: 4.5px; color: #fff; background: #111; font-size: 14px; line-height: 18px; }
+.dialog-scene__plan-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.dialog-scene__plan-heading > strong { flex: 1; font-size: 20px; font-weight: 500; line-height: 32px; white-space: nowrap; }
+.dialog-scene__credits { display: flex; align-items: center; gap: 4px; padding: 3px 6px; border-radius: 6px; background: #1111110d; font-size: 14px; line-height: 22px; }
+.dialog-scene__credits img { width: 14px; height: 14px; }
+.dialog-scene__plan dl { display: grid; gap: 8px; margin: 18px 0 16px; border-top: 1px dashed #d1d6e0; padding-top: 18px; }
+.dialog-scene__plan dl > div { display: flex; justify-content: space-between; gap: 6px; padding-block: 2px; font-size: 14px; line-height: 22px; }
+.dialog-scene__plan dd { margin: 0; font-weight: 600; }
+.dialog-scene__plan > .aisee-button { align-self: flex-end; padding: 8px 16px; font-size: 14px; }
+.dialog-scene--narrow.aisee-dialog { width: min(360px,calc(100vw - 32px)); }
+.dialog-scene.dialog-scene--narrow[data-actions="WidePrimary"] .aisee-dialog__footer > .aisee-button { flex-basis: 100%; }
+.dialog-scene--narrow .dialog-scene__plan-heading > .dialog-scene__credits { margin-top: 4px; }
+@media(max-width:400px) { .dialog-scene[data-actions="WidePrimary"] .aisee-dialog__footer > .aisee-button:first-child,.dialog-scene[data-actions="WidePrimary"] .aisee-dialog__footer > .aisee-button:last-child { flex-basis: 100%; } }

@@ -1,4 +1,4 @@
-import { copyFile, cp, mkdir, readdir, rename, rm, stat, writeFile } from 'node:fs/promises';
+import { copyFile, cp, mkdir, readFile, readdir, rename, rm, stat, writeFile } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -69,14 +69,35 @@ const logoAnimationSource = join(outputRoot, 'src/components/AiseeLogoAnimation.
 await mkdir(dirname(logoAnimationSource), { recursive: true });
 await copyFile(join(projectRoot, 'src/components/AiseeLogoAnimation.tsx'), logoAnimationSource);
 
+const sharedTokenStyles = join(outputRoot, 'src/tokens/tokens.css');
+await mkdir(dirname(sharedTokenStyles), { recursive: true });
+await copyFile(join(projectRoot, 'src/tokens/tokens.css'), sharedTokenStyles);
+const sharedTooltipStyles = join(outputRoot, 'src/styles/tooltip.css');
+await mkdir(dirname(sharedTooltipStyles), { recursive: true });
+await copyFile(join(projectRoot, 'src/styles/tooltip.css'), sharedTooltipStyles);
+
 const artifactCleanup = await cleanArtifactTree(outputRoot);
 if (artifactCleanup.danglingSymlinks.length) {
   console.log(`Removed ${artifactCleanup.danglingSymlinks.length} dangling symlink(s) from the Pages artifact:`);
   artifactCleanup.danglingSymlinks.forEach(name => console.log(`- ${name}`));
 }
 
-// GitHub Pages opens the system portal at the repository root.
-await copyFile(portalFile, join(outputRoot, 'index.html'));
+// Keep the portal iframe and these previews' scripts/styles on the same deploy,
+// even when the browser still has files from the previous build cached.
+const revision = encodeURIComponent(process.env.GITHUB_SHA?.slice(0, 12) || 'local');
+const portal = (await readFile(portalFile, 'utf8'))
+  .replace('</head>', `<meta name="aisee-preview-revision" content="${revision}">\n</head>`);
+for (const name of ['index.html', 'aisee-design-system-preview.html']) {
+  await writeFile(join(outputRoot, name), portal);
+}
+for (const name of ['brand/characters/index.html', 'components/Dialog/Dialog.html', 'components/AIseeInkCursor/AIseeInkCursor.html']) {
+  const file = join(outputRoot, name);
+  const html = (await readFile(file, 'utf8')).replace(
+    /\b(src|href)="([^"?#]+\.(?:js|css))"/g,
+    (_, attribute, path) => `${attribute}="${path}?preview=${revision}"`,
+  );
+  await writeFile(file, html);
+}
 await writeFile(join(outputRoot, '.nojekyll'), '');
 
 console.log('Static design-system portal built in site/');

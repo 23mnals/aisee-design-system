@@ -1,7 +1,58 @@
 *{box-sizing:border-box}body{margin:0;background:#fafafa;color:#111;font:400 14px/20px Karla,Arial,sans-serif}main{width:960px;max-width:100%;margin:0 auto}h1{margin:0;font-size:16px;font-weight:500;line-height:24px}h2{margin:32px 0 8px;font-size:16px;font-weight:500;line-height:24px}.intro{margin:8px 0 0;color:rgba(17,17,17,.6)}
 .dialog-demo-taxonomy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:16px;border:1px solid rgba(17,17,17,.05);border-radius:12px;background:#fff}.dialog-demo-taxonomy article{display:grid;gap:4px;padding:12px;border-radius:8px;background:#fafafa}.dialog-demo-taxonomy strong{font-size:13px}.dialog-demo-taxonomy span{color:rgba(17,17,17,.6);font-size:12px}.dialog-demo-guidance{margin:8px 0 0;padding:12px;border:1px solid rgba(17,17,17,.05);border-left:3px solid #ec5212;background:#fff;font-size:12px;line-height:18px}
-.dialog-demo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.dialog-demo-card{display:flex;min-height:112px;align-items:center;justify-content:space-between;gap:16px;padding:16px;border:1px solid rgba(17,17,17,.05);border-radius:12px;background:#fff}.dialog-demo-card>div{display:grid;min-width:0;gap:2px}.dialog-demo-card strong{font-size:14px}.dialog-demo-card span{color:rgba(17,17,17,.6);font-size:12px}.dialog-demo-card small{margin-top:4px;color:rgba(17,17,17,.45);font-size:11px}.dialog-demo-spec{display:grid;gap:8px;padding:16px;border:1px solid rgba(17,17,17,.05);border-radius:12px;background:#fff;color:rgba(17,17,17,.65)}.dialog-demo-spec p{margin:0}
+.dialog-demo-spec{display:grid;gap:8px;padding:16px;border:1px solid rgba(17,17,17,.05);border-radius:12px;background:#fff;color:rgba(17,17,17,.65)}.dialog-demo-spec p{margin:0}
 .dialog-demo-choices,.dialog-demo-form{display:grid;gap:8px}.dialog-demo-choice{display:grid;gap:8px;padding:12px;border:1px solid rgba(17,17,17,.06);border-radius:12px;cursor:pointer}.dialog-demo-choice.is-selected{border-color:#111;background:#fffdf2;box-shadow:0 0 0 2px #ffe253}.dialog-demo-choice>span{color:rgba(17,17,17,.5);font-size:12px;line-height:18px}.dialog-demo-choice .aisee-checkbox{pointer-events:none}.dialog-demo-choice .aisee-checkbox>input{pointer-events:none}.dialog-demo-choice:has(.aisee-checkbox input:focus-visible){outline:2px solid #111;outline-offset:2px}
-.dialog-demo-button--post{--aisee-button-background:#ffe253;--aisee-button-motion-background:#111;--aisee-button-motion-foreground:#fff}.dialog-demo-sidebar{display:grid;gap:4px}.dialog-demo-sidebar button{min-height:34px;padding:6px 10px;border:0;border-radius:6px;background:transparent;color:rgba(17,17,17,.6);font:500 13px/20px Karla;text-align:left;cursor:pointer}.dialog-demo-sidebar button:hover,.dialog-demo-sidebar button.is-current{color:#111;background:#fff}
+.dialog-demo-sidebar{display:grid;gap:4px}.dialog-demo-sidebar button{min-height:34px;padding:6px 10px;border:0;border-radius:6px;background:transparent;color:rgba(17,17,17,.6);font:500 13px/20px Karla;text-align:left;cursor:pointer}.dialog-demo-sidebar button:hover,.dialog-demo-sidebar button.is-current{color:#111;background:#fff}
 .aisee-dialog-summary>.aisee-dialog-details__row{width:100%}.aisee-dialog-summary:has(>strong+span){grid-template-columns:minmax(0,1fr) auto;align-items:center}.aisee-dialog-summary>strong+span{justify-self:end}
-@media(max-width:560px){.dialog-demo-taxonomy,.dialog-demo-grid{grid-template-columns:1fr}.dialog-demo-card{min-height:96px}}
+@media(max-width:560px){.dialog-demo-taxonomy{grid-template-columns:1fr}}
+
+/* Keep the existing focus ring inside the scrollable area without shifting fields. */
+.dialog-demo--form .aisee-dialog__content { padding: 3px; margin: 13px -3px -3px; }
+
+/* Animate the copy, not the close button's containing block. */
+.aisee-dialog[open] .aisee-dialog__header { animation: none; }
+.aisee-dialog[open] .aisee-dialog__heading { animation: aisee-dialog-content-enter 220ms ease-out 35ms both; }
+.aisee-dialog[data-closing="true"] .aisee-dialog__heading { animation: none; }
+.aisee-dialog .aisee-dialog__close { width: 30px; height: 30px; flex-basis: 30px; }
+.aisee-dialog .aisee-dialog__close img { width: 14px; height: 14px; }
+.aisee-dialog--centered .aisee-dialog__close { top: 24px; right: 24px; }
+@media (prefers-reduced-motion: reduce) { .aisee-dialog[open] .aisee-dialog__heading { animation: none; } }
+
+/* Match the existing Tabs documentation surfaces and Preview / Code controls. */
+.dialog-demo-usage { margin-top: 24px; padding: 24px; border: 1px solid rgba(17,17,17,.05); border-radius: 12px; background: #fff; }
+.dialog-demo-usage h2 { margin: 0 0 12px; font-size: 14px; }
+.dialog-demo-usage ol { display: grid; gap: 8px; margin: 0; padding-left: 18px; color: #555; }
+.dialog-demo-usage strong { color: #111; font-weight: 500; }
+.dialog-demo-usage p { margin: 16px 0 0; color: #666; font-size: 12px; line-height: 20px; }
+.dialog-demo-usage code { font-size: 12px; }
+.dialog-scenarios__options { margin-bottom: 12px; padding: 20px 24px; border: 1px solid rgba(17,17,17,.05); border-radius: 12px; background: #fff; }
+.dialog-scenarios__options-label { display: block; margin-bottom: 12px; color: #666; font-size: 12px; }
+.dialog-demo-examples { display: grid; gap: 12px; }
+.dialog-example { min-width: 0; padding: 24px; border: 1px solid rgba(17,17,17,.05); border-radius: 12px; background: #fff; }
+.dialog-example__toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: -8px -8px 20px; padding-bottom: 14px; border-bottom: 1px solid #eee; }
+.dialog-example__tabs { display: inline-flex; flex-shrink: 0; gap: 2px; padding: 3px; border-radius: 8px; background: #f5f5f5; }
+.dialog-example__tabs button { border: 0; border-radius: 6px; background: transparent; color: #666; padding: 6px 10px; font: 600 12px/18px Karla,Arial,sans-serif; cursor: pointer; }
+.dialog-example__tabs button:hover { color: #111; }
+.dialog-example__tabs button[aria-selected="true"] { background: #fff; color: #111; box-shadow: 0 1px 3px #00000014; }
+.dialog-example__format { color: #666; font-size: 12px; text-align: right; }
+.dialog-example h3 { margin: 0; color: #111; font-size: 14px; font-weight: 500; line-height: 20px; }
+.dialog-example__preview { display: grid; gap: 20px; }
+.dialog-example__preview p { max-width: 65ch; margin: 6px 0 0; color: #666; font-size: 13px; line-height: 20px; }
+.dialog-example__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.dialog-example__actions .aisee-checkbox__label { font-size: 12px; }
+.dialog-example__code-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.dialog-example__copy { display: inline-flex; flex-shrink: 0; align-items: center; gap: 6px; padding: 7px 10px; border: 1px solid #e8e8e8; border-radius: 8px; background: #fff; color: #555; font: 500 12px/18px Karla,Arial,sans-serif; cursor: pointer; }
+.dialog-example__copy:hover { background: #f7f7f7; color: #111; }
+.dialog-example__copy:disabled { opacity: .55; cursor: wait; }
+.dialog-example__code-note { margin: 12px 0; color: #666; font-size: 12px; line-height: 18px; }
+.dialog-example pre { max-height: 400px; margin: 0; overflow: auto; padding: 16px; border-radius: 8px; background: #f7f7f7; color: #272727; font: 12px/20px ui-monospace,SFMono-Regular,Menlo,monospace; white-space: pre; overflow-wrap: normal; tab-size: 2; scrollbar-color: #bbb #f7f7f7; }
+.dialog-example pre code { font: inherit; }
+.dialog-example__tabs button:focus-visible,.dialog-example__copy:focus-visible,.dialog-example pre:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
+.dialog-example__status { display: block; margin-top: 8px; color: #666; font-size: 12px; line-height: 18px; }
+.dialog-example__status:empty { display: none; }
+.dialog-example [hidden] { display: none; }
+@media(max-width:520px) {
+  .dialog-demo-usage,.dialog-scenarios__options,.dialog-example { padding: 16px; }
+  .dialog-example__toolbar { margin: 0 0 16px; }
+  .dialog-example__code-heading { align-items: flex-start; }
+}

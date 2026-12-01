@@ -7,12 +7,17 @@
 - **Overview**：当前 dApp v6 组件总览。
 - **Actions**：Button（Current）。
 - **Inputs & Controls**：Input、Checkbox、Select / Dropdown、Toggle、Tag Input、Toggle Selection Group（Current）。
-- **Navigation**：Tabs（Current）、Sidebar Navigation（Current）。
-- **Content & Status**：PlanCard — Current、Badge、Steps（含 TutorialSteps）、Empty State（Current）。
+- **Navigation**：Sidebar Navigation、Tabs、Tree Nav（Current）。Tree Nav 负责可复用层级导航；Sidebar Navigation 在展开态组合它，并继续负责侧栏容器、收起态与浮层。
+- **Content & Status**：PlanCard — Current、Avatar、Badge、Steps（含 TutorialSteps）、Empty State（Current）。
 - **Data Display**：Card、Stat Card — Current、Table、Chart、Score Gauge、Credit Bar（Current）；Post Card（Legacy）。
 - **Feedback & Overlays**：Dialog、Confirmation Dialog、Tooltip / Toast（Current）。
 
 旧的 `Buttons & Badges`、`Nav, Inputs & Toggles`、`Cards & Data` 仍保留在 `preview/` 作为历史页面，但不再作为组件入口。`IntentTag` 与 `StatusBadge` 的源文件也保留，但因当前门户预览为空/未验证，不再显示在 Components 导航中。完整业务页面继续留在 UI Kits 或原有业务页面目录中。
+
+## 交互 Demo
+
+- [Ink Cursor](AIseeInkCursor/AIseeInkCursor.html) 的侧栏选中动画可切换 Overview、Components 与 Motion，支持系统的减少动态效果设置。
+- [Dialog](Dialog/Dialog.html) 新增切换账号模式、离开警告、取消订阅、开启自动化、恢复订阅与管理套餐六个 Figma 场景。场景交互使用模拟数据，提供 Preview / Code。
 
 ## 当前业务组件
 
@@ -28,9 +33,9 @@
 
 ## v6 基础组件
 
-现行可发布 React + TypeScript 组件位于 [`../src/components/`](../src/components/)：Button、Input、TagInput、Checkbox、Toggle、ToggleSelectionGroup、Tabs、SidebarNavigation、Badge、Steps、TutorialSteps、EmptyState、EmptyStateIllustration、Card、PlanCard、Tag、ModuleToggle、Dialog、ConfirmationDialog、Dropdown、Tooltip、Toast、StatCard、Table、ScoreGauge、LineChart。
+现行可发布 React + TypeScript 组件位于 [`../src/components/`](../src/components/)：Button、Input、TagInput、Checkbox、Toggle、ToggleSelectionGroup、Tabs、TreeNav、SidebarNavigation、Badge、Steps、TutorialSteps、EmptyState、EmptyStateIllustration、Card、PlanCard、Tag、ModuleToggle、Dialog、ConfirmationDialog、Dropdown、Tooltip、Toast、StatCard、Table、ScoreGauge、LineChart。
 
-`Dropdown` 的 Current API 覆盖单选、多选、菜单过滤和可输入建议；静态详情页与发布 API 使用同一 36px trigger、8px 菜单间距、黑色内边与模块色 focus ring。多选菜单项在文字左侧显示复选框，不使用右侧尾部对勾。
+`Dropdown` 的 Current API 覆盖单选、多选、菜单过滤和可输入建议；静态详情页与发布 API 使用同一 36px trigger、8px 菜单间距、4px 选项间距、黑色内边与模块色 focus ring。菜单作为绝对定位浮层覆盖在后续内容上方，展开或收起不改变页面内容高度。Fluid Hover 默认开启：打开或尺寸变化时缓存选项位置，指针移动期间只更新共享高亮层，不触发整列选项重绘；键盘焦点同步移动，禁用项会跳过，点击选项间隙会选择当前高亮项，并遵循 reduced-motion。富选项可通过 `action` 提供独立行操作；24px 操作按钮默认隐藏，行 hover 或键盘聚焦时以灰底灰描边出现，按钮自身 hover 后才切换为黄色。Grouped account Demo 提供真实的 `Show icons` Toggle：关闭后只显示文字，打开后恢复头像和平台图标。多选菜单项在文字左侧显示复选框，不使用右侧尾部对勾。
 
 其中 `ModuleToggle` 仅保留给仍使用旧三模块切换的历史/兼容场景；当前 5.5 Growth Loop Shell 不把它作为主导航入口。
 

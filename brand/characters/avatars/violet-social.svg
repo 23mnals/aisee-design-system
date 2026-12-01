@@ -1,0 +1,95 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="308 20 24 24" width="96" height="96"><defs>
+<clipPath id="clip0_42_10093">
+<rect width="7.38794" height="3.28099" fill="white" transform="translate(76.3057 27.9502)" />
+</clipPath>
+<clipPath id="clip1_42_10093">
+<rect width="7.38794" height="3.28099" fill="white" transform="translate(28.3057 27.9502)" />
+</clipPath>
+<clipPath id="clip2_42_10093">
+<rect width="7.38794" height="3.28099" fill="white" transform="translate(124.306 27.9502)" />
+</clipPath>
+<clipPath id="clip3_42_10093">
+<rect width="7.38794" height="3.28099" fill="white" transform="translate(172.306 27.9502)" />
+</clipPath>
+<clipPath id="clip4_42_10093">
+<rect width="7.38794" height="3.28099" fill="white" transform="translate(220.306 27.9502)" />
+</clipPath>
+<clipPath id="clip5_42_10093">
+<rect width="7.38794" height="3.28099" fill="white" transform="translate(268.306 27.9502)" />
+</clipPath>
+<clipPath id="clip6_42_10093">
+<rect width="7.38794" height="3.28099" fill="white" transform="translate(316.306 27.9502)" />
+</clipPath>
+<clipPath id="clip7_42_10093">
+<rect width="7.38794" height="3.28099" fill="white" transform="translate(364.306 27.9502)" />
+</clipPath>
+<clipPath id="clip8_42_10093">
+<rect width="7.38794" height="3.28099" fill="white" transform="translate(412.306 27.9502)" />
+</clipPath>
+<clipPath id="clip9_42_10093">
+<rect width="7.38794" height="3.28099" fill="white" transform="translate(460.306 27.9502)" />
+</clipPath>
+<clipPath id="clip10_42_10093">
+<rect width="7.38794" height="3.28099" fill="white" transform="translate(508.306 27.9502)" />
+</clipPath>
+<clipPath id="clip11_42_10093">
+<rect width="7.38794" height="3.28099" fill="white" transform="translate(556.306 27.9502)" />
+</clipPath>
+<clipPath id="clip12_42_10093">
+<rect width="7.38794" height="3.28099" fill="white" transform="translate(604.306 27.9502)" />
+</clipPath>
+<clipPath id="clip13_42_10093">
+<rect width="7.38794" height="3.28099" fill="white" transform="translate(652.306 27.9502)" />
+</clipPath>
+<clipPath id="clip14_42_10093">
+<rect width="7.38794" height="3.28099" fill="white" transform="translate(700.306 27.9502)" />
+</clipPath>
+<clipPath id="clip15_42_10093">
+<rect width="7.38794" height="3.28099" fill="white" transform="translate(748.306 27.9502)" />
+</clipPath>
+<clipPath id="clip16_42_10093">
+<rect width="7.38794" height="3.28099" fill="white" transform="translate(796.306 27.9502)" />
+</clipPath>
+<clipPath id="clip17_42_10093">
+<rect width="7.38794" height="3.28099" fill="white" transform="translate(844.306 27.9502)" />
+</clipPath>
+<clipPath id="clip18_42_10093">
+<rect width="7.38794" height="3.28099" fill="white" transform="translate(892.306 27.9502)" />
+</clipPath>
+<clipPath id="clip19_42_10093">
+<rect width="7.38794" height="3.28099" fill="white" transform="translate(940.306 27.9502)" />
+</clipPath>
+<clipPath id="clip20_42_10093">
+<rect width="7.38794" height="3.28099" fill="white" transform="translate(988.306 27.9502)" />
+</clipPath>
+<clipPath id="clip21_42_10093">
+<rect width="7.38794" height="3.28099" fill="white" transform="translate(1036.31 27.9502)" />
+</clipPath>
+<clipPath id="clip22_42_10093">
+<rect width="7.38794" height="3.28099" fill="white" transform="translate(1084.31 27.9502)" />
+</clipPath>
+<clipPath id="clip23_42_10093">
+<rect width="7.38794" height="3.28099" fill="white" transform="translate(1132.31 27.9502)" />
+</clipPath>
+</defs>
+<g id="åºå·=7">
+<rect id="Background_19" x="308.458" y="20.4583" width="23.0833" height="23.0833" rx="11.5417" fill="#FFFFFF" stroke="#111111" stroke-opacity="0.05" stroke-width="0.916667" />
+<g id="default-image_7">
+<path d="M313.513 31.7365C313.513 28.1541 316.417 25.25 320 25.25C323.582 25.25 326.486 28.1541 326.486 31.7365V38.75H313.513V31.7365Z" fill="#8D57EA" />
+<g id="Mask Group_7">
+<mask id="mask6_42_10093" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="316" y="27" width="8" height="5">
+<g id="Mask_7" clip-path="url(#clip6_42_10093)">
+<path id="Vector_7" d="M316.306 29.5856C318.769 27.4057 321.233 27.4057 323.697 29.5856C321.233 31.7654 318.769 31.7654 316.306 29.5856Z" fill="black" />
+</g>
+</mask>
+<g mask="url(#mask6_42_10093)">
+<g id="Background_20">
+<rect width="7.38794" height="3.28099" transform="translate(316.306 27.9502)" fill="white" />
+<rect id="Background_21" x="316.517" y="27.2861" width="3.30961" height="3.28099" rx="1.6405" fill="#111111" />
+</g>
+</g>
+</g>
+</g>
+</g>
+</svg>
