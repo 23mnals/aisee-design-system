@@ -19,16 +19,18 @@ test('top bar uses the compact copy-link icon', () => {
   assert.doesNotMatch(portal, /M8 12v7a1 1 0 0 0 1 1h10/);
 });
 
-test('Brand catalog separates AISEE foundations from AI exploration references', () => {
+test('Brand catalog includes a standalone Characters entry', () => {
   const expectedOrder = ['Foundations', 'Explorations'];
   assert.match(portal, new RegExp(`const brandCategoryOrder = \\[${expectedOrder.map(category => `"${category}"`).join(', ')}\\];`));
 
   const brandEntries = [...portal.matchAll(/\{ group: "Brand",([^}]+)\}/g)].map(match => match[1]);
   assert.ok(brandEntries.length > 0, 'Brand entries should exist');
-  assert.ok(brandEntries.every(entry => /category: "[^"]+"/.test(entry)), 'every Brand entry must declare a category');
+  const standalone = brandEntries.filter(entry => !/category: "[^"]+"/.test(entry));
+  assert.equal(standalone.length, 1, 'only Characters is a standalone Brand entry');
+  assert.match(standalone[0], /name: "Characters", path: "brand\/characters\/index.html"/);
 
   const categories = new Set(brandEntries.map(entry => entry.match(/category: "([^"]+)"/)?.[1]));
-  assert.deepEqual([...categories].sort(), [...expectedOrder].sort());
+  assert.deepEqual([...categories].filter(Boolean).sort(), [...expectedOrder].sort());
   assert.match(portal, /category: "Explorations", name: "About Us — Design Faithful"/);
   assert.match(portal, /category: "Explorations", name: "Update Tutorial Preview"/);
   assert.match(portal, /category: "Explorations", name: "Install Tutorial Preview"/);

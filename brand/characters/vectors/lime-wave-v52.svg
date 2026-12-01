@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="211" viewBox="0 0 280 211"><title>柠檬绿小 see · 招招手 · 审阅稿</title><desc>保持 #C9FE12 与统一身体路径。单手抬起招呼，另一只手不露出；圆形眼珠朝招手方向看。新动作待审阅。</desc><defs><clipPath xmlns="http://www.w3.org/2000/svg" id="clip7_42_10093">
+<rect width="7.38794" height="3.28099" fill="white" transform="translate(364.306 27.9502)" />
+</clipPath>
+</defs><g id="body-layer"><path d="M75.5 165 C76 138 82 109 94 88 C105 71 121 63.5 139 63.5 C162 63.5 180 79 190 100 C198 120 200 144 202.5 165 Q203 176 192 176 H85 Q74 176 75.5 165Z" fill="#C9FE12"/></g><g id="eye-layer" transform="translate(140 104) scale(8.9) translate(-368 -29.5856)"><g xmlns="http://www.w3.org/2000/svg" id="Mask Group_8">
+<mask id="mask7_42_10093" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="364" y="27" width="8" height="5">
+<g id="Mask_8" clip-path="url(#clip7_42_10093)">
+<path id="Vector_8" d="M364.306 29.5856C366.769 27.4057 369.233 27.4057 371.697 29.5856C369.233 31.7654 366.769 31.7654 364.306 29.5856Z" fill="black" />
+</g>
+</mask>
+<g mask="url(#mask7_42_10093)">
+<g id="Background_23">
+<rect width="7.38794" height="3.28099" transform="translate(364.306 27.9502)" fill="white" />
+<circle id="wave-pupil" cx="366.76404494382024" cy="29.5856" r="1.0337078651685392" fill="#111111" /></g>
+</g>
+</g>
+</g><g id="arm-layer" stroke="#111111" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path id="waving-arm" d="M82 139 C70 134 63 124 63 112" fill="none"/><circle id="waving-hand" cx="63" cy="107.3" r="4.7" fill="#FFFCFA"/></g><g id="gesture-layer" fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round"><path d="M49 96 L43 92 M57 89 L55 82"/></g></svg>

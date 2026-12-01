@@ -1,0 +1,17 @@
+{
+  "name": "Characters",
+  "collection": "The See Crew",
+  "source": "Codex",
+  "surface": "Desktop",
+  "designStatus": "Draft",
+  "updatedAt": "2026-12-01",
+  "html": "index.html",
+  "scope": "Seventy-eight characters across the thirteen color families in Brand Handbook V5.2, with native SVG artwork and action previews. Wide galleries show six per row. The mix-and-match workbench supports body shape, outline, independent accessory colours and two-axis gaze.",
+  "reference": "https://getquod.ai/brand#characters",
+  "originalSource": "aisee-brand-kit/v5-2/AISEE-brand-handbook.html",
+  "assets": "characters.json",
+  "workbench": "workbench-source.json",
+  "vectors": "vectors/manifest.json",
+  "identity": "identities.json",
+  "layoutReview": "layout-options.html"
+}

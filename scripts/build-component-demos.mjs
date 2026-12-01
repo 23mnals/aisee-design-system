@@ -1,5 +1,6 @@
 import { build } from 'vite';
 import { fileURLToPath } from 'node:url';
+import { buildWorkbenchControls } from '../brand/characters/build-preview.mjs';
 
 // Bundle the actual React component for the existing static preview server and Pages.
 // Keep generated files beside the HTML so a checkout opens without a separate dev server.
@@ -39,3 +40,5 @@ await build({
     },
   },
 });
+
+await buildWorkbenchControls();

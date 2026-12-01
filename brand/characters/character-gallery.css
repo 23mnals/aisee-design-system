@@ -1,0 +1,127 @@
+/* The character source library: light gallery cells, not sticker treatments. */
+.crew{grid-template-columns:1fr;gap:0;border-top:1px dashed var(--line)}
+#collection-panel{container-type:inline-size}
+.character{background:transparent;border-radius:0;overflow:visible;border-right:1px dashed var(--line);border-bottom:1px dashed var(--line);padding:20px 12px 24px;--character-tilt:-5deg}
+.character:nth-child(2n){--character-tilt:5deg}
+.stage{--body-size:clamp(96px,50cqi,150px);margin-top:0;margin-bottom:12px}
+.character-art{transform-origin:50% 75%;transition:transform 420ms cubic-bezier(.22,1.2,.36,1),filter 300ms ease-out;filter:drop-shadow(0 2px 3px rgb(0 0 0 / .025))}
+.variant-picker{width:calc(100% - 24px);max-width:266px;margin:0 auto 20px;padding:3px;gap:4px;background:#f0f0f0;border-radius:999px}
+.variant-arrow{width:30px;height:30px;border:0;background:transparent;border-radius:50%;transition:background 160ms ease,transform 160ms ease}
+.variant-arrow:hover{background:#fff}
+.variant-arrow:active{transform:scale(.9)}
+.variant-status{font-size:12px;color:#575757;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.character-body{padding:0 16px}
+.role{padding:0;margin-bottom:8px;background:none;border-radius:0;color:var(--muted);font-size:12px;font-weight:500}
+.name-row h2{font-size:23px}
+.description{font-size:15px;margin:10px 0 18px}
+.card-footer{padding-top:0;border-top:0;row-gap:6px}
+.copy-actions{display:flex;align-items:center;gap:14px}
+.copy-action{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:67px;min-height:36px;padding:6px 5px;margin-left:-5px;border:0;border-radius:6px;background:transparent;color:#636363;font-size:13px;font-weight:500;cursor:pointer;transition:color 160ms ease,background 160ms ease}
+.copy-action svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5}
+.copy-action:hover{background:#ededed;color:var(--ink)}
+.copy-action[data-copy-state="copied"]{color:var(--ink);background:var(--lime)}
+.copy-action[aria-busy="true"]{cursor:progress}
+.copy-action[hidden]{display:none}
+.gaze{display:block;min-height:18px;font-size:12px}
+.dark-art .stage{background:#252525;margin-left:0;margin-right:0}
+@media(hover:hover) and (pointer:fine){
+  .character:hover .character-art,.character:focus-within .character-art{transform:translateX(-50%) translateY(-8px) rotate(var(--character-tilt)) scale(1.1);filter:drop-shadow(0 16px 12px rgb(0 0 0 / .15));transition-duration:300ms}
+  .workbench-art:hover svg{transform:translateY(-5px) rotate(-4deg) scale(1.06);filter:drop-shadow(0 14px 10px rgb(0 0 0 / .13))}
+}
+.character.is-touching .character-art{transform:translateX(-50%) translateY(-4px) rotate(var(--character-tilt)) scale(1.05)}
+.workbench-art svg{transform-origin:50% 75%;transition:transform 350ms cubic-bezier(.22,1.2,.36,1),filter 300ms ease}
+.workbench-footer .copy-actions{gap:12px}
+.workbench-footer .copy-action{background:transparent;border:0;min-height:40px;font-size:14px;padding:6px 10px}
+.workbench-footer .copy-action:hover{background:#eaeaea}
+.workbench-footer .copy-action[data-copy-state="copied"]{background:var(--lime)}
+.workbench-copy-status{flex-basis:100%;min-height:20px;font-size:13px;color:var(--muted);margin:0}
+@media (581px <= width < 760px){
+  .crew{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .character:nth-child(2n){border-right:0}
+}
+@media (760px <= width < 900px){
+  .crew{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .character:nth-child(3n){border-right:0}
+}
+@media (900px <= width < 1120px){
+  .crew{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .character:nth-child(4n){border-right:0}
+}
+@media (width >= 1120px){
+  .crew{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .character:nth-child(5n){border-right:0}
+}
+@container (width >= 1100px){
+  .crew{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .crew>.character{border-right:1px dashed var(--line)}
+  .crew>.character:nth-child(6n){border-right:0}
+}
+@media(max-width:580px){.character{border-right:0;padding:24px 4px}.stage{--body-size:150px}.character-body{padding:0 12px}.variant-picker{max-width:252px}.name-row h2{font-size:24px}.copy-action{min-height:44px;min-width:76px}}
+.character[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.character-art,.character:hover .character-art,.character:focus-within .character-art,.character.is-touching .character-art{transform:translateX(-50%);filter:none;transition:none}.workbench-art svg,.workbench-art:hover svg{transform:none;filter:none;transition:none}.variant-arrow,.copy-action{transition:none}}
+
+/* Artwork and eye overlay move together, while the utility controls stay put. */
+main{overflow-x:clip}
+.character{position:relative}
+.character-art{position:absolute;left:50%;top:calc(var(--body-size)*var(--top));width:calc(var(--body-size)*var(--scale));transform:translateX(-50%);pointer-events:none}
+.stage .character-art img{position:static;display:block;width:100%;height:auto;transform:none;filter:none;transition:none}
+.eye-follow{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.eye-follow[hidden]{display:none}
+.character>.copy-actions{position:absolute;z-index:3;right:16px;top:12px;gap:4px;padding:3px;background:var(--bg);border-radius:8px}
+.character>.copy-actions .copy-action{margin:0;min-width:60px}
+.copy-status{font-size:12px;color:var(--muted)}
+.copy-status:empty{display:none}
+.character .card-footer{padding:0;min-height:0}
+.character .description{margin-bottom:0}
+.matching-avatars{display:inline-flex;align-items:center;gap:5px;flex:none}
+.matching-avatars img{width:30px;height:30px;display:block}
+.name-row{align-items:center}
+@media(hover:hover) and (pointer:fine){
+ .character>.copy-actions{opacity:0;pointer-events:none;transform:translateY(-3px);transition:opacity 160ms ease,transform 160ms ease}
+ .character:hover>.copy-actions,.character:focus-within>.copy-actions{opacity:1;pointer-events:auto;transform:none}
+}
+@media(prefers-reduced-motion:reduce){.character>.copy-actions{transition:none;transform:none}}
+.copy-action .copy-icon{width:16px;height:16px;fill:none;stroke:none}
+.violet-figure{display:block;width:100%;height:auto;overflow:visible}
+.stage .pilot-ready>img{display:none}
+.character-art.pilot-ready{pointer-events:auto}
+#B04-analysis:hover .character-art,#B04-analysis:focus-within .character-art,#B04-analysis.is-touching .character-art{transform:translateX(-50%);filter:none;transition:none}
+#B04-analysis .stage:hover .character-art{transform:translateX(-50%) translateY(-8px) rotate(-5deg) scale(1.1);filter:drop-shadow(0 16px 12px rgb(0 0 0 / .15));transition:transform 300ms cubic-bezier(.16,1,.3,1),filter 300ms ease}
+.layout-review-link{margin-right:auto;font-size:14px;font-weight:500}
+@media(prefers-reduced-motion:reduce){#B04-analysis .stage:hover .character-art{transform:translateX(-50%);filter:none;transition:none}}
+
+/* Layout A: small selectors keep the full character as the focal point. */
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.character.layout-a>.name-row{padding:0 16px;min-height:36px;gap:12px}
+.character.layout-a>.name-row h2{font-size:18px;line-height:1.3}
+.character.layout-a .matching-avatars{height:40px;padding:5px;gap:8px;background:#fff;border:1px solid rgb(17 17 17 / .05);border-radius:8px}
+.character.layout-a .matching-avatars img{width:28px;height:28px;object-fit:contain}
+.character.layout-a .stage>.copy-actions{position:absolute;z-index:3;right:8px;top:8px;gap:4px;padding:3px;border-radius:6px;background:var(--bg);opacity:0;pointer-events:none;transition:opacity 160ms ease}
+.character.layout-a .stage>.copy-actions .copy-action{margin:0;min-width:56px}
+.character.layout-a .stage:hover>.copy-actions,.character.layout-a .stage>.copy-actions:focus-within{opacity:1;pointer-events:auto}
+@media(hover:none){.character.layout-a .stage>.copy-actions{opacity:1;pointer-events:auto}}
+@media(prefers-reduced-motion:reduce){.character.layout-a .stage>.copy-actions{transition:none}}
+.thumbnail-picker{width:auto;max-width:none;margin:0 auto 12px;padding:0;gap:8px;background:none;border-radius:0;justify-content:center}
+.variant-thumb{position:relative;display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;overflow:hidden;border:1px solid transparent;border-radius:6px;background:transparent;cursor:pointer}
+.variant-thumb img{position:absolute;left:50%;top:50%;width:56px;height:42px;max-width:none;object-fit:contain;transform:translate(-50%,calc(-50% - 3px));pointer-events:none}
+.variant-thumb:hover{background:#f0f0f0}
+.variant-thumb[aria-pressed=true]{border-color:var(--ink);background:#f0f0f0}
+.variant-thumb:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.character.character-static .character-art{transform:translateX(-50%);filter:none;transition:none}
+/* The cape extends beyond the body's left edge. Center the full silhouette. */
+#lime-cape .character-art,#lime-cape .stage>img{left:calc(50% + 12px)}
+.character-static .stage{--body-size:clamp(72px,37cqi,104px);height:calc(var(--body-size)*1.8);margin-bottom:8px}
+.character-static{padding-top:52px;padding-bottom:8px}
+.character-static>.copy-actions{top:6px;padding:0;background:transparent}
+.character-static .name-row{justify-content:center;text-align:center}
+.character-static .name-row h2{font-size:14px;font-weight:400;line-height:20px;letter-spacing:normal}
+.character-static .card-footer{justify-content:center;min-height:16px;text-align:center}
+.character-motion-trigger{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;border-radius:8px;background:transparent}
+@media(hover:none){
+  .character-static{padding-top:66px}
+  .character-static>.copy-actions .copy-action{min-height:44px}
+}
+.character-art[data-motion-playing]>img{visibility:hidden}
+.character-motion-art{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:hidden;pointer-events:none}
+[id=lime-headphones] .character-motion-art [data-part="eye-closed"],
+[id=lime-cape] .character-motion-art [data-eye-closed]{stroke:none}

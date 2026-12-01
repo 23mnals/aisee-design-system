@@ -36,6 +36,7 @@
     "components/Steps/Steps.demo.tsx",
     "components/Badge/Badge.demo.tsx",
     "components/EmptyState/EmptyState.demo.tsx",
-    "components/ToggleSelectionGroup/ToggleSelectionGroup.demo.tsx"
+    "components/ToggleSelectionGroup/ToggleSelectionGroup.demo.tsx",
+    "brand/characters/workbench-controls.tsx"
   ]
 }

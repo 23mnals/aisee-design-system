@@ -1,0 +1,84 @@
+[
+  {
+    "id": "violet",
+    "name": "The Detective",
+    "colour": "#8D57EA",
+    "bodySource": "assets/avatar/social-avatar-set.svg#default-image_7",
+    "accountAvatar": {
+      "index": 18,
+      "src": "avatars/violet-account.svg"
+    },
+    "socialAvatar": {
+      "index": 7,
+      "src": "avatars/violet-social.svg"
+    },
+    "bodyTransform": "translate(140 64) scale(8.296296296296296) translate(-320 -25.25)",
+    "sourceBodySha256": "1152add4baa191288cbf96997158d70173a6fe6aee1c840fb75cd6137d9859e9",
+    "invariants": [
+      "body geometry",
+      "body colour",
+      "body height",
+      "body baseline",
+      "eye shape except closed-eye expression"
+    ],
+    "designStatus": "Draft",
+    "variants": [
+      {
+        "id": "neutral",
+        "label": "Neutral",
+        "gaze": "Left",
+        "svg": "vectors/violet/neutral.svg",
+        "src": "assets/violet/neutral.png",
+        "width": 1680,
+        "height": 1266,
+        "bodyTop": 384,
+        "bodyBottom": 1056,
+        "svgSha256": "fe8eb62115fc15027b67cfefd83e45bf6fbd56cde78dcab5535c103579ce82bc",
+        "svgMethod": "shared-native-avatar-body",
+        "designStatus": "Draft",
+        "updatedAt": "2026-11-16",
+        "sha256": "742dbefc7e0aa197fc68e21679613289e3320f92a68b422ebcadb1df9a643e87",
+        "eye": {
+          "path": "M316.306 29.5856C318.769 27.4057 321.233 27.4057 323.697 29.5856C321.233 31.7654 318.769 31.7654 316.306 29.5856Z",
+          "transform": "matrix(49.77777777777777 0 0 49.77777777777777 -15088.888888888887 -872.8888888888887)",
+          "cx": 318.171805,
+          "cy": 28.926595000000002,
+          "r": 1.64,
+          "centerX": 320,
+          "centerY": 29.5856,
+          "rangeX": 1.8,
+          "rangeY": 0.5,
+          "fill": "#ffffff"
+        }
+      },
+      {
+        "id": "magnifier",
+        "label": "With magnifier",
+        "gaze": "Left",
+        "svg": "vectors/violet/magnifier.svg",
+        "src": "assets/violet/magnifier.png",
+        "width": 1680,
+        "height": 1266,
+        "bodyTop": 384,
+        "bodyBottom": 1056,
+        "svgSha256": "9c59086398ff861c158c379a42c0b82a84c3b76d8500447ea6c875a6b91b34b6",
+        "svgMethod": "shared-native-avatar-body",
+        "designStatus": "Draft",
+        "updatedAt": "2026-11-16",
+        "sha256": "b5ddc8431144d8af2f7fdda9601ed68fc27650d2af47a5fd08fe0bdde474aa79",
+        "eye": {
+          "path": "M316.306 29.5856C318.769 27.4057 321.233 27.4057 323.697 29.5856C321.233 31.7654 318.769 31.7654 316.306 29.5856Z",
+          "transform": "matrix(49.77777777777777 0 0 49.77777777777777 -15088.888888888887 -872.8888888888887)",
+          "cx": 318.171805,
+          "cy": 28.926595000000002,
+          "r": 1.64,
+          "centerX": 320,
+          "centerY": 29.5856,
+          "rangeX": 1.8,
+          "rangeY": 0.5,
+          "fill": "#ffffff"
+        }
+      }
+    ]
+  }
+]

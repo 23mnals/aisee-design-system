@@ -1,0 +1,19 @@
+{
+  "source": "aisee-brand-kit/v5-2/review/character-workbench.html",
+  "sha256": "7c8cf13c109b201280faa13cc69fcbca7c74b020bc5a333008dee72a562a24c5",
+  "importedAt": "2026-11-16",
+  "designStatus": "Draft",
+  "scope": "Body colour, two-axis gaze, hats, scarf, poses, independent accent colours and layered SVG export. Original SVG paths preserved; proof comparison and external source links excluded.",
+  "bodyOptions": {
+    "source": "aisee-brand-kit/work/see_variants_v52.js",
+    "sha256": "52765cbe9688238a60f00077571bb7d16efd87c0fda9c1a70de278077d230523",
+    "addedAt": "2026-12-01",
+    "pointedApexDegrees": 105,
+    "nominalOutlineWidth": 3.4
+  },
+  "headwearFit": {
+    "addedAt": "2026-12-01",
+    "source": "Design System Mix & match fitting derived from the imported headwear and the two body silhouettes.",
+    "scope": "Per-shape headwear placement and goggles strap paths. The original imported vectors remain the artwork source."
+  }
+}
